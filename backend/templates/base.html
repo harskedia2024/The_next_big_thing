@@ -1,0 +1,194 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CelebratePro - Effort Matters{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="{% static 'styles.css' %}" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+        }
+        .spotify-gradient { background: linear-gradient(135deg, #1db954 0%, #1ed760 100%); }
+        .netflix-gradient { background: linear-gradient(135deg, #e50914 0%, #f40612 100%); }
+        .glass-effect { 
+            background: rgba(255, 255, 255, 0.05); 
+            backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+        }
+        .hover-lift { 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+        .hover-lift:hover { 
+            transform: translateY(-8px); 
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4); 
+        }
+        .text-gradient { 
+            background: linear-gradient(135deg, #1db954 0%, #1ed760 100%); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+        .card-hover { 
+            transition: all 0.3s ease; 
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .card-hover:hover { 
+            transform: scale(1.02); 
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(29, 185, 84, 0.3);
+        }
+        .floating { 
+            animation: floating 3s ease-in-out infinite; 
+        }
+        @keyframes floating { 
+            0%, 100% { transform: translateY(0px); } 
+            50% { transform: translateY(-10px); } 
+        }
+        .pulse-glow { 
+            animation: pulse-glow 2s ease-in-out infinite alternate; 
+        }
+        @keyframes pulse-glow { 
+            from { box-shadow: 0 0 20px rgba(29, 185, 84, 0.4); } 
+            to { box-shadow: 0 0 40px rgba(29, 185, 84, 0.8); } 
+        }
+        .neon-glow {
+            box-shadow: 0 0 5px #1db954, 0 0 10px #1db954, 0 0 15px #1db954;
+        }
+        .bg-pattern {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(29, 185, 84, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(29, 185, 84, 0.1) 0%, transparent 50%);
+        }
+    </style>
+    {% block head %}{% endblock %}
+    {% csrf_token %}
+</head>
+<body class="text-white min-h-screen bg-pattern">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-effect border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-full spotify-gradient flex items-center justify-center floating">
+                        <span class="text-white font-bold text-xl">C</span>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-white">CelebratePro</h1>
+                        <p class="text-xs text-gray-400">Effort Matters</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="{% url 'home' %}" class="text-gray-300 hover:text-white transition-all duration-300 hover:scale-105 relative group">
+                        Home
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-green-400 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="{% url 'start_plan' %}" class="text-gray-300 hover:text-white transition-all duration-300 hover:scale-105 relative group">
+                        Start Plan
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-green-400 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="{% url 'wizard_step' 0 %}" class="text-gray-300 hover:text-white transition-all duration-300 hover:scale-105 relative group">
+                        Wizard
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-green-400 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="{% url 'catalog_page' %}" class="text-gray-300 hover:text-white transition-all duration-300 hover:scale-105 relative group">
+                        Catalog
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-green-400 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="{% url 'pricing_page' %}" class="text-gray-300 hover:text-white transition-all duration-300 hover:scale-105 relative group">
+                        Pricing
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-green-400 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="{% url 'contact' %}" class="text-gray-300 hover:text-white transition-all duration-300 hover:scale-105 relative group">
+                        Contact
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-green-400 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'dashboard' %}" class="text-gray-300 hover:text-white transition-all duration-300 hover:scale-105 relative group">
+                            Dashboard
+                            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-green-400 transition-all duration-300 group-hover:w-full"></span>
+                        </a>
+                        <a href="{% url 'logout' %}" class="text-gray-300 hover:text-white transition-all duration-300 hover:scale-105">Logout</a>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="text-gray-300 hover:text-white transition-all duration-300 hover:scale-105">Login</a>
+                        <a href="{% url 'signup' %}" class="bg-gradient-to-r from-green-500 to-green-400 text-white px-6 py-2 rounded-full hover:from-green-600 hover:to-green-500 transition-all duration-300 hover:scale-105 pulse-glow">Sign Up</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-20 min-h-screen">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-gray-900 to-black border-t border-gray-800 py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="col-span-2">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="w-12 h-12 rounded-full spotify-gradient flex items-center justify-center floating">
+                            <span class="text-white font-bold text-xl">C</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white">CelebratePro</h3>
+                            <p class="text-gray-400">Effort Matters</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 max-w-md">Making every celebration unforgettable with personalized, creative plans that show effort and care.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="{% url 'start_plan' %}" class="text-gray-400 hover:text-white transition-colors">Start Planning</a></li>
+                        <li><a href="{% url 'catalog_page' %}" class="text-gray-400 hover:text-white transition-colors">DIY Gifts</a></li>
+                        <li><a href="{% url 'pricing_page' %}" class="text-gray-400 hover:text-white transition-colors">Pricing</a></li>
+                        <li><a href="{% url 'contact' %}" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Connect</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Instagram</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Facebook</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Twitter</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2024 CelebratePro. Making every celebration unforgettable.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Add smooth scrolling and interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add floating animation to cards
+            const cards = document.querySelectorAll('.card-hover');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+
+            // Add parallax effect to background
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const parallax = document.querySelector('.bg-pattern');
+                if (parallax) {
+                    const speed = scrolled * 0.5;
+                    parallax.style.transform = `translateY(${speed}px)`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

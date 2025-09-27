@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="py-20 relative min-h-screen flex items-center">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="card-hover rounded-3xl p-12 text-center hover-lift">
+            <!-- Progress Bar -->
+            <div class="mb-8">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-sm text-gray-400">Question {{ idx|add:1 }} of {{ total }}</span>
+                    <span class="text-sm text-gray-400">{{ progress_percent }}% Complete</span>
+                </div>
+                <div class="w-full bg-gray-700 rounded-full h-2">
+                    <div class="bg-gradient-to-r from-green-500 to-green-400 h-2 rounded-full transition-all duration-500" 
+                         style="width: {{ progress_percent }}%"></div>
+                </div>
+            </div>
+
+            <!-- Question -->
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-8">
+                {{ q.label }}
+            </h2>
+
+            <!-- Form -->
+            <form method="post" class="max-w-2xl mx-auto">
+                {% csrf_token %}
+                
+                <div class="mb-8">
+                    {% if q.type == 'textarea' %}
+                        <textarea name="value" rows="6" 
+                                  class="w-full px-6 py-4 bg-gray-800/50 border border-gray-600 rounded-2xl text-white placeholder-gray-400 focus:border-green-400 focus:outline-none focus:ring-2 focus:ring-green-400/20 resize-none"
+                                  placeholder="Tell us more about this...">{{ value }}</textarea>
+                    {% elif q.type == 'date' %}
+                        <input type="date" name="value" value="{{ value }}" 
+                               class="w-full px-6 py-4 bg-gray-800/50 border border-gray-600 rounded-2xl text-white focus:border-green-400 focus:outline-none focus:ring-2 focus:ring-green-400/20" />
+                    {% elif q.type == 'number' %}
+                        <input type="number" name="value" value="{{ value }}" 
+                               class="w-full px-6 py-4 bg-gray-800/50 border border-gray-600 rounded-2xl text-white placeholder-gray-400 focus:border-green-400 focus:outline-none focus:ring-2 focus:ring-green-400/20"
+                               placeholder="Enter a number..." />
+                    {% elif q.type == 'select' %}
+                        <select name="value" 
+                                class="w-full px-6 py-4 bg-gray-800/50 border border-gray-600 rounded-2xl text-white focus:border-green-400 focus:outline-none focus:ring-2 focus:ring-green-400/20">
+                            <option value="">Choose an option...</option>
+                            {% for c in q.choices %}
+                                <option value="{{ c.0 }}" {% if value == c.0 %}selected{% endif %}>{{ c.1 }}</option>
+                            {% endfor %}
+                        </select>
+                    {% else %}
+                        <input type="text" name="value" value="{{ value }}" 
+                               class="w-full px-6 py-4 bg-gray-800/50 border border-gray-600 rounded-2xl text-white placeholder-gray-400 focus:border-green-400 focus:outline-none focus:ring-2 focus:ring-green-400/20"
+                               placeholder="Your answer..." />
+                    {% endif %}
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="flex justify-between items-center">
+                    {% if idx > 0 %}
+                        <a href="/wizard/{{ idx|add:'-1' }}/" 
+                           class="flex items-center space-x-2 text-gray-400 hover:text-white transition-colors duration-300">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                            <span>Back</span>
+                        </a>
+                    {% else %}
+                        <div></div>
+                    {% endif %}
+
+                    <button type="submit" 
+                            class="group bg-gradient-to-r from-green-500 to-green-400 text-white px-8 py-4 rounded-full font-semibold hover:from-green-600 hover:to-green-500 transition-all duration-300 hover:scale-105 pulse-glow">
+                        <span class="flex items-center space-x-2">
+                            <span>Next</span>
+                            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

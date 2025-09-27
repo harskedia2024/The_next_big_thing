@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mx-auto p-8 text-center">
+    <h1 class="text-4xl font-bold text-white mb-4">Welcome to CelebratePro!</h1>
+    <p class="text-lg text-gray-300 mb-8">Effort Matters</p>
+    
+    <div class="space-y-4">
+        <a href="{% url 'wizard_step' 0 %}" class="block bg-gradient-to-r from-green-500 to-green-400 text-white px-8 py-4 rounded-full font-semibold hover:from-green-600 hover:to-green-500 transition-all duration-300">
+            Start Planning
+        </a>
+        <a href="{% url 'catalog_page' %}" class="block bg-gradient-to-r from-blue-500 to-blue-400 text-white px-8 py-4 rounded-full font-semibold hover:from-blue-600 hover:to-blue-500 transition-all duration-300">
+            DIY Gifts
+        </a>
+        <a href="{% url 'pricing_page' %}" class="block bg-gradient-to-r from-purple-500 to-purple-400 text-white px-8 py-4 rounded-full font-semibold hover:from-purple-600 hover:to-purple-500 transition-all duration-300">
+            Pricing
+        </a>
+    </div>
+</div>
+{% endblock %}

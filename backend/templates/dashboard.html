@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Your Dashboard</h2>
+  <div class="grid grid-2">
+    <div>
+      <h3>Briefs</h3>
+      {% if briefs %}
+        <ul>
+          {% for b in briefs %}
+            <li class="pill" style="margin-bottom:6px">#{{ b.id }} — {{ b.event_type }} — {{ b.preference }} — {{ b.status }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="muted">No briefs yet.</p>
+      {% endif %}
+    </div>
+    <div>
+      <h3>DIY Interests</h3>
+      {% if interests %}
+        <ul>
+          {% for i in interests %}
+            <li class="pill" style="margin-bottom:6px">#{{ i.id }} — {{ i.email }} — {{ i.created_at }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="muted">No DIY interests yet.</p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
+

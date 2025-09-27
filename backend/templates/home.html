@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-green-900/20 via-transparent to-blue-900/20"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="floating mb-8">
+            <div class="w-24 h-24 mx-auto mb-6 spotify-gradient rounded-full flex items-center justify-center neon-glow">
+                <span class="text-white font-bold text-3xl">C</span>
+            </div>
+        </div>
+        
+        <h1 class="text-6xl md:text-8xl font-black mb-6 leading-tight">
+            <span class="text-gradient">CelebratePro</span>
+        </h1>
+        
+        <p class="text-2xl md:text-3xl text-gray-300 mb-4 font-light">
+            Effort Matters
+        </p>
+        
+        <p class="text-xl text-gray-400 mb-12 max-w-3xl mx-auto leading-relaxed">
+            We help busy people create memorable experiences for their loved ones. 
+            From birthdays to weddings, we plan and arrange everything with creativity and care.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+            <a href="{% url 'wizard_step' 0 %}" 
+               class="group bg-gradient-to-r from-green-500 to-green-400 text-white px-12 py-4 rounded-full text-xl font-semibold hover:from-green-600 hover:to-green-500 transition-all duration-300 hover:scale-105 pulse-glow hover-lift">
+                <span class="flex items-center space-x-3">
+                    <span>Start Planning Now</span>
+                    <svg class="w-6 h-6 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                    </svg>
+                </span>
+            </a>
+            
+            <a href="{% url 'catalog_page' %}" 
+               class="group border-2 border-white/30 text-white px-12 py-4 rounded-full text-xl font-semibold hover:bg-white/10 hover:border-green-400 transition-all duration-300 hover:scale-105 hover-lift">
+                <span class="flex items-center space-x-3">
+                    <span>Browse DIY Gifts</span>
+                    <svg class="w-6 h-6 group-hover:rotate-12 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path>
+                    </svg>
+                </span>
+            </a>
+        </div>
+    </div>
+    
+    <!-- Floating Elements -->
+    <div class="absolute top-20 left-10 w-20 h-20 bg-green-500/10 rounded-full floating" style="animation-delay: 0s;"></div>
+    <div class="absolute top-40 right-20 w-16 h-16 bg-blue-500/10 rounded-full floating" style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-40 left-20 w-12 h-12 bg-purple-500/10 rounded-full floating" style="animation-delay: 2s;"></div>
+    <div class="absolute bottom-20 right-10 w-24 h-24 bg-green-500/10 rounded-full floating" style="animation-delay: 0.5s;"></div>
+</section>
+
+<!-- Features Section -->
+<section class="py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+                Why Choose <span class="text-gradient">CelebratePro</span>?
+            </h2>
+            <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                We combine technology with human creativity to deliver unforgettable experiences
+            </p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Feature 1 -->
+            <div class="card-hover rounded-2xl p-8 text-center hover-lift group">
+                <div class="w-20 h-20 mx-auto mb-6 spotify-gradient rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-4">Personalized Plans</h3>
+                <p class="text-gray-400 leading-relaxed">
+                    Custom celebrations tailored to your loved one's preferences, personality, and special moments
+                </p>
+            </div>
+            
+            <!-- Feature 2 -->
+            <div class="card-hover rounded-2xl p-8 text-center hover-lift group">
+                <div class="w-20 h-20 mx-auto mb-6 spotify-gradient rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-4">Creative Ideas</h3>
+                <p class="text-gray-400 leading-relaxed">
+                    Unique and innovative celebration concepts that show effort and create lasting memories
+                </p>
+            </div>
+            
+            <!-- Feature 3 -->
+            <div class="card-hover rounded-2xl p-8 text-center hover-lift group">
+                <div class="w-20 h-20 mx-auto mb-6 spotify-gradient rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-4">Full Service</h3>
+                <p class="text-gray-400 leading-relaxed">
+                    We handle everything from planning to delivery, so you can focus on enjoying the moment
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 relative">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="card-hover rounded-3xl p-12 hover-lift">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+                Ready to Create <span class="text-gradient">Magic</span>?
+            </h2>
+            <p class="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
+                Join thousands of people who have made their loved ones feel special with CelebratePro
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <a href="{% url 'wizard_step' 0 %}" 
+                   class="bg-gradient-to-r from-green-500 to-green-400 text-white px-8 py-4 rounded-full text-lg font-semibold hover:from-green-600 hover:to-green-500 transition-all duration-300 hover:scale-105 pulse-glow">
+                    Start Your First Plan (Free)
+                </a>
+                <a href="{% url 'pricing_page' %}" 
+                   class="border-2 border-white/30 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white/10 hover:border-green-400 transition-all duration-300 hover:scale-105">
+                    View Pricing
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-4 gap-8 text-center">
+            <div class="card-hover rounded-2xl p-8 hover-lift">
+                <div class="text-4xl font-bold text-gradient mb-2">500+</div>
+                <div class="text-gray-400">Happy Customers</div>
+            </div>
+            <div class="card-hover rounded-2xl p-8 hover-lift">
+                <div class="text-4xl font-bold text-gradient mb-2">1000+</div>
+                <div class="text-gray-400">Celebrations Planned</div>
+            </div>
+            <div class="card-hover rounded-2xl p-8 hover-lift">
+                <div class="text-4xl font-bold text-gradient mb-2">98%</div>
+                <div class="text-gray-400">Satisfaction Rate</div>
+            </div>
+            <div class="card-hover rounded-2xl p-8 hover-lift">
+                <div class="text-4xl font-bold text-gradient mb-2">24/7</div>
+                <div class="text-gray-400">Support Available</div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,6 @@
+[
+  {"model": "catalog.diyitem", "pk": 1, "fields": {"title": "Memory Lane Scrapbook", "slug": "memory-lane-scrapbook", "short_description": "A DIY scrapbook kit with prompts to capture shared moments.", "price": 999, "active": true}},
+  {"model": "catalog.diyitem", "pk": 2, "fields": {"title": "At-Home Cinema Night", "slug": "at-home-cinema-night", "short_description": "Curated movie list, themed snacks, and ambiance guide.", "price": 799, "active": true}},
+  {"model": "catalog.diyitem", "pk": 3, "fields": {"title": "Sunrise Breakfast Surprise", "slug": "sunrise-breakfast-surprise", "short_description": "Checklist and recipes for a heartfelt early-morning surprise.", "price": 599, "active": true}}
+]
+

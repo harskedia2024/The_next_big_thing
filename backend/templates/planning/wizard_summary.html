@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Review your answers</h2>
+  <ul>
+    {% for it in items %}
+      <li style="margin-bottom:8px"><strong>{{ it.label }}:</strong> {{ it.value }} <a href="/wizard/{{ it.idx }}/" style="margin-left:8px">Edit</a></li>
+    {% endfor %}
+  </ul>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn" type="submit">Submit</button>
+  </form>
+{% endblock %}
+

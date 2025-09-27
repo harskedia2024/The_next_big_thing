@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-5xl md:text-6xl font-bold text-white mb-6">
+            DIY <span class="text-gradient">Gifts</span> Catalog
+        </h1>
+        <p class="text-xl text-gray-400 max-w-3xl mx-auto mb-12">
+            Handpicked creative gifts and experiences that show effort and care
+        </p>
+    </div>
+</section>
+
+<!-- Catalog Items -->
+<section class="py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <form method="post" class="space-y-12">
+            {% csrf_token %}
+            
+            <!-- Items Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {% for item in items %}
+                <div class="card-hover rounded-2xl p-6 hover-lift group">
+                    <label class="block cursor-pointer">
+                        <div class="flex items-start space-x-4">
+                            <input type="checkbox" name="items" value="{{ item.id }}" 
+                                   class="mt-2 w-5 h-5 text-green-500 bg-gray-800 border-gray-600 rounded focus:ring-green-400 focus:ring-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start mb-3">
+                                    <h3 class="text-xl font-bold text-white group-hover:text-green-400 transition-colors">
+                                        {{ item.title }}
+                                    </h3>
+                                    <span class="text-2xl font-bold text-gradient">₹{{ item.price }}</span>
+                                </div>
+                                <p class="text-gray-400 mb-4 leading-relaxed">
+                                    {{ item.short_description }}
+                                </p>
+                                <div class="flex items-center space-x-2 text-sm text-gray-500">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                                    </svg>
+                                    <span>{{ item.category }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Contact Form -->
+            <div class="max-w-2xl mx-auto">
+                <div class="card-hover rounded-3xl p-8 hover-lift">
+                    <h2 class="text-3xl font-bold text-white mb-8 text-center">
+                        Get in <span class="text-gradient">Touch</span>
+                    </h2>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-white font-semibold mb-2">Email Address</label>
+                            <input type="email" name="email" required
+                                   class="w-full px-6 py-4 bg-gray-800/50 border border-gray-600 rounded-2xl text-white placeholder-gray-400 focus:border-green-400 focus:outline-none focus:ring-2 focus:ring-green-400/20"
+                                   placeholder="your@email.com" />
+                        </div>
+                        
+                        <div>
+                            <label class="block text-white font-semibold mb-2">Phone Number</label>
+                            <input type="text" name="phone"
+                                   class="w-full px-6 py-4 bg-gray-800/50 border border-gray-600 rounded-2xl text-white placeholder-gray-400 focus:border-green-400 focus:outline-none focus:ring-2 focus:ring-green-400/20"
+                                   placeholder="+91 98765 43210" />
+                        </div>
+                        
+                        <div>
+                            <label class="block text-white font-semibold mb-2">Additional Notes</label>
+                            <textarea name="message" rows="4"
+                                      class="w-full px-6 py-4 bg-gray-800/50 border border-gray-600 rounded-2xl text-white placeholder-gray-400 focus:border-green-400 focus:outline-none focus:ring-2 focus:ring-green-400/20 resize-none"
+                                      placeholder="Tell us more about your requirements..."></textarea>
+                        </div>
+                        
+                        <button type="submit" 
+                                class="w-full bg-gradient-to-r from-green-500 to-green-400 text-white py-4 rounded-2xl font-semibold text-lg hover:from-green-600 hover:to-green-500 transition-all duration-300 hover:scale-105 pulse-glow">
+                            <span class="flex items-center justify-center space-x-2">
+                                <span>I'm Interested</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+                Why Choose Our <span class="text-gradient">DIY Gifts</span>?
+            </h2>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="card-hover rounded-2xl p-8 text-center hover-lift">
+                <div class="w-16 h-16 mx-auto mb-6 spotify-gradient rounded-full flex items-center justify-center">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-4">Handpicked Quality</h3>
+                <p class="text-gray-400">Every item is carefully selected for quality and uniqueness</p>
+            </div>
+            
+            <div class="card-hover rounded-2xl p-8 text-center hover-lift">
+                <div class="w-16 h-16 mx-auto mb-6 spotify-gradient rounded-full flex items-center justify-center">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-4">Fast Delivery</h3>
+                <p class="text-gray-400">Quick and reliable delivery to your doorstep</p>
+            </div>
+            
+            <div class="card-hover rounded-2xl p-8 text-center hover-lift">
+                <div class="w-16 h-16 mx-auto mb-6 spotify-gradient rounded-full flex items-center justify-center">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-4">Made with Love</h3>
+                <p class="text-gray-400">Each gift is crafted with care and attention to detail</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
